@@ -1,6 +1,9 @@
 require_relative './alphabets.rb'
+require_relative './numbers.rb'
+require_relative './specials.rb'
+require_relative './utils.rb'
 
-EMOJI = ":mario_luigi_dance:"
+EMOJI = ":ruby:"
 MODE = 'v'
 str = gets.chomp
 str.upcase!
@@ -10,7 +13,7 @@ final_str = ".\n"
 
 if MODE == 'h'
   str.each_char do |s|
-    arr = ALPHABET_6X6[s.to_sym]
+    arr =  get_bitmap(s)
     arr.each do |row|
       row.each do |c|
         char = c == 1 ? EMOJI : ' '*6
@@ -21,7 +24,7 @@ if MODE == 'h'
   end
 
 else
-  arr = str.each_char.map{ |x| ALPHABET_6X6[x.to_sym] }.inject { |matrix, block| matrix.zip(block).map(&:flatten) }
+  arr = str.each_char.map{ |x| get_bitmap(x) }.inject { |matrix, block| matrix.zip(block).map(&:flatten) }
   arr.each do |row|
     row.each do |c|
       char = c == 1 ? EMOJI : ' '*6
